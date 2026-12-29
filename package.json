@@ -1,0 +1,22 @@
+{
+  "name": "moonpot-bnb",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["apps/public", "apps/admin", "packages/shared", "contracts"],
+  "scripts": {
+    "dev:public": "npm --workspace @moonpot-bnb/public run dev",
+    "dev:admin": "npm --workspace @moonpot-bnb/admin run dev",
+    "build": "npm run build:public && npm run build:admin",
+    "build:public": "npm --workspace @moonpot-bnb/public run build",
+    "build:admin": "npm --workspace @moonpot-bnb/admin run build",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "contracts:compile": "npm --workspace @moonpot-bnb/contracts run compile",
+    "contracts:test": "npm --workspace @moonpot-bnb/contracts run test",
+    "keeper:testnet": "npm --workspace @moonpot-bnb/contracts run keeper:testnet",
+    "keeper:mainnet": "npm --workspace @moonpot-bnb/contracts run keeper:mainnet",
+    "hooks:install": "node scripts/install-hooks.cjs",
+    "prepare": "node scripts/install-hooks.cjs"
+  },
+  "devDependencies": {"typescript": "^5.7.3"}
+}

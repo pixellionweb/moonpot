@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <radialGradient id="hourlyMoon" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFF3C4"/>
+      <stop offset="55%" stop-color="#FFD23F"/>
+      <stop offset="100%" stop-color="#D99406"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="80" cy="104" rx="44" ry="8" fill="#FFD23F" opacity=".15"/>
+  <circle cx="80" cy="58" r="34" fill="url(#hourlyMoon)"/>
+  <circle cx="68" cy="48" r="6.5" fill="#D99406" opacity=".5"/>
+  <circle cx="92" cy="68" r="5" fill="#D99406" opacity=".5"/>
+  <circle cx="88" cy="44" r="3.2" fill="#D99406" opacity=".45"/>
+  <circle cx="80" cy="58" r="21" fill="#1A0E02" opacity=".88"/>
+  <circle cx="80" cy="58" r="21" fill="none" stroke="#FFE9A8" stroke-width="2.5"/>
+  <line x1="80" y1="58" x2="80" y2="45" stroke="#FFD23F" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="80" y1="58" x2="90" y2="63" stroke="#FF8C42" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="80" cy="58" r="3" fill="#FFE9A8"/>
+  <circle cx="36" cy="26" r="2.2" fill="#FFE9A8"/>
+  <circle cx="124" cy="24" r="2.6" fill="#FFD23F"/>
+  <circle cx="136" cy="60" r="1.8" fill="#FFE9A8"/>
+  <circle cx="26" cy="70" r="1.8" fill="#FFD23F"/>
+</svg>

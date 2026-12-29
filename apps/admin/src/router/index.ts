@@ -1,0 +1,1 @@
+import { createRouter, createWebHashHistory } from 'vue-router'; import AdminPage from '../pages/AdminPage.vue'; export default createRouter({history:createWebHashHistory(),routes:[{path:'/',component:AdminPage}]});

@@ -1,0 +1,55 @@
+#!/bin/sh
+# MoonPot-BNB pre-commit guard against committing secrets.
+# Enable once per clone with: git config core.hooksPath .githooks
+set -eu
+
+fail() {
+  printf '\n[secret-guard] BLOCKED: %s\n' "$1" >&2
+  printf '[secret-guard] Fix the staged files, then commit again.\n\n' >&2
+  exit 1
+}
+
+repo_root="$(git rev-parse --show-toplevel)"
+staged="$(git diff --cached --name-only --diff-filter=ACMR)"
+
+# 1. Never stage environment or key material files (templates are allowed).
+env_files="$(printf '%s\n' "$staged" | grep -E '(^|/)\.env($|\.)' | grep -Ev '\.env\.example$' || true)"
+[ -z "$env_files" ] || fail "environment file(s) staged:
+$env_files"
+
+key_files="$(printf '%s\n' "$staged" | grep -Ei '(^|/)(id_rsa|id_ed25519|id_ecdsa|id_dsa)$|\.(pem|key|p12|pfx|keystore|jks|ppk)$' || true)"
+[ -z "$key_files" ] || fail "private key / keystore file(s) staged:
+$key_files"
+
+# 2. If the real deployer key is in contracts/.env, make sure it is nowhere in the index.
+env_file="$repo_root/contracts/.env"
+if [ -f "$env_file" ]; then
+  local_key="$(sed -n 's/^DEPLOYER_PRIVATE_KEY=//p' "$env_file" | head -n 1 | tr -d '"'"'"' \r')"
+  if [ "${#local_key}" -ge 32 ] && git grep --cached -qF -e "$local_key" -- . 2>/dev/null; then
+    fail "staged content contains the live DEPLOYER_PRIVATE_KEY from contracts/.env"
+  fi
+fi
+
+# 3. Scan added lines for common secret patterns (offline fallback).
+added="$(git diff --cached -U0 --diff-filter=ACMR -- . | grep '^+' | grep -v '^+++' || true)"
+
+if [ -n "$added" ]; then
+  if printf '%s\n' "$added" | grep -qE -- '-----BEGIN (RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----|(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{20,}|(^|[^A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}'; then
+    fail "possible private key or API token in staged changes"
+  fi
+
+  if printf '%s\n' "$added" | grep -qiE -- '(private[_-]?key|secret[_-]?key|api[_-]?key|access[_-]?token|auth[_-]?token|password|passphrase|mnemonic)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?(0x)?[0-9a-fA-F]{32,}'; then
+    fail "possible secret assignment in staged changes"
+  fi
+
+  if printf '%s\n' "$added" | grep -qiE -- '(private[_-]?key|secret[_-]?key|api[_-]?key|access[_-]?token|auth[_-]?token|password|passphrase|mnemonic)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"'[:space:]]{16,}["'"'"']'; then
+    fail "possible hard-coded credential in staged changes"
+  fi
+
+  if printf '%s\n' "$added" | sed 's/^+//' | grep -qE -- '^[[:space:]]*["'"'"']?[0-9a-fA-F]{64}["'"'"']?[[:space:]]*,?[[:space:]]*$'; then
+    fail "possible bare 64-hex private key in staged changes"
+  fi
+fi
+
+printf '[secret-guard] OK — no obvious secrets in staged changes.\n'
+exit 0

@@ -1,0 +1,34 @@
+node_modules/
+dist/
+.quasar/
+coverage/
+artifacts/
+cache/
+typechain-types/
+
+# Environment and secret material (never commit)
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.ppk
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Internal documentation — keep local, never publish
+*.md
+*.MD
+docs/
+README*
+PROJECT_STATUS*
+
+.DS_Store
+*.log

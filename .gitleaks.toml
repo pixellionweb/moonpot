@@ -1,0 +1,10 @@
+title = "MoonPot-BNB secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public on-chain deployment metadata (contract address, deployer, treasury, tx hash)"
+paths = [
+  '''^contracts/deployed-mainnet\.json$''',
+]

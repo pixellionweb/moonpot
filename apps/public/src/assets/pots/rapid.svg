@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <radialGradient id="rapidMoon" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFE9A8"/>
+      <stop offset="55%" stop-color="#FFC93C"/>
+      <stop offset="100%" stop-color="#E8930C"/>
+    </radialGradient>
+    <linearGradient id="rapidTail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF6B35" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FF8C42" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#FFD23F"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 78 C 40 74, 66 66, 92 52 L 98 62 C 70 78, 40 88, 10 90 Z" fill="url(#rapidTail)"/>
+  <path d="M14 92 C 44 88, 68 80, 90 68 L 94 76 C 70 90, 42 98, 16 100 Z" fill="#FF6B35" opacity=".45"/>
+  <circle cx="112" cy="52" r="30" fill="url(#rapidMoon)"/>
+  <circle cx="102" cy="44" r="6" fill="#E8930C" opacity=".55"/>
+  <circle cx="120" cy="60" r="4.5" fill="#E8930C" opacity=".55"/>
+  <circle cx="112" cy="38" r="3" fill="#E8930C" opacity=".5"/>
+  <circle cx="126" cy="44" r="2.4" fill="#FFF3C4" opacity=".9"/>
+  <path d="M104 78 q 8 10 20 8 q 10 -2 12 -12 q 8 2 6 -8" stroke="#FFE9A8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+  <circle cx="34" cy="30" r="2.5" fill="#FFD23F"/>
+  <circle cx="52" cy="18" r="1.8" fill="#FFE9A8"/>
+  <circle cx="70" cy="34" r="2" fill="#FF8C42"/>
+</svg>

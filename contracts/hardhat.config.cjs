@@ -1,0 +1,2 @@
+require('dotenv/config'); require('@nomicfoundation/hardhat-toolbox');
+module.exports = { solidity: { version:'0.8.24', settings:{ optimizer:{ enabled:true, runs:200 } } }, networks:{ hardhat:{}, bscTestnet:{ url:process.env.BSC_TESTNET_RPC_URL||'https://bsc-testnet.bnbchain.org', accounts:process.env.DEPLOYER_PRIVATE_KEY?[process.env.DEPLOYER_PRIVATE_KEY]:[] }, bsc:{ url:process.env.BSC_RPC_URL||'https://bsc-dataseed.bnbchain.org', accounts:process.env.DEPLOYER_PRIVATE_KEY?[process.env.DEPLOYER_PRIVATE_KEY]:[] } } };

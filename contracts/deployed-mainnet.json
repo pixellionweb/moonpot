@@ -1,0 +1,10 @@
+{
+  "contractAddress": "0x618D8172CF51A09057F10D8b9CEbA70924954907",
+  "network": "bsc",
+  "chainId": 56,
+  "deployer": "0xC3e0c039b5684107567a2A2C21855521527c2af8",
+  "treasury": "0xC3e0c039b5684107567a2A2C21855521527c2af8",
+  "testMode": false,
+  "blockNumber": 121675796,
+  "txHash": "0xfbc08eea061c7204dd8f23bb24ca2e3deeb9358ed8ef00dec2ec1d200aef68c8"
+}

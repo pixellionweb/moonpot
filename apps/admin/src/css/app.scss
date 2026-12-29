@@ -1,0 +1,656 @@
+@import url('https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Montserrat:wght@500;700;800;900&display=swap');
+
+:root {
+  --moon-yellow: #fed714;
+  --moon-orange: #f58932;
+  --moon-brown: #210c01;
+  --moon-black: #010101;
+  --moon-panel: rgba(20, 10, 4, 0.9);
+}
+
+body {
+  background: var(--moon-black);
+  color: #fff;
+  font-family: Montserrat, system-ui, sans-serif;
+}
+
+.admin-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(65% 85% at 20% -10%, rgba(254, 215, 20, 0.22), transparent 55%),
+    radial-gradient(85% 100% at 80% 0%, rgba(245, 137, 50, 0.18), transparent 58%),
+    linear-gradient(180deg, #1b0900 0%, #050201 45%, #010101 100%);
+}
+
+.admin-header {
+  background: rgba(1, 1, 1, 0.72);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(254, 215, 20, 0.22);
+}
+
+.admin-toolbar,
+.admin-content {
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.admin-toolbar {
+  min-height: 76px;
+  padding: 0 1rem;
+  gap: 1.15rem;
+}
+
+.admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  font-family: 'Climate Crisis', Montserrat, sans-serif;
+  color: var(--moon-yellow);
+  text-transform: uppercase;
+}
+
+.admin-brand img {
+  width: 54px;
+  height: 54px;
+  max-width: 14vw;
+  object-fit: contain;
+}
+
+.admin-brand span {
+  font-family: 'Climate Crisis', Montserrat, sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  color: #fff;
+}
+
+.admin-content {
+  padding: 1rem 1rem 4rem;
+}
+
+.admin-page > .q-page-container,
+.admin-page .q-page-container {
+  padding-top: 0 !important;
+}
+
+.admin-page .q-page-container > .q-page {
+  padding-top: 0 !important;
+}
+
+.admin-login-page {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 76px);
+}
+
+.admin-login-layout .q-page-container {
+  padding-top: 0 !important;
+}
+
+.admin-login-shell {
+  width: min(100%, 44rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.login-intro {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
+}
+
+.login-title {
+  color: #fff;
+  font-family: 'Climate Crisis', Montserrat, sans-serif;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.login-copy {
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.55;
+}
+
+.admin-sidebar {
+  background:
+    linear-gradient(180deg, rgba(18, 9, 2, 0.98), rgba(8, 4, 2, 0.94)),
+    var(--moon-black);
+  border-right: 1px solid rgba(254, 215, 20, 0.18);
+  color: #fff;
+}
+
+.admin-sidebar__header {
+  padding: 1.4rem 1.2rem 1rem;
+  border-bottom: 1px solid rgba(254, 215, 20, 0.14);
+}
+
+.admin-sidebar__eyebrow {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-sidebar__title {
+  display: none;
+}
+
+.admin-nav {
+  padding-top: 0.75rem;
+}
+
+.admin-nav__item {
+  min-height: 3.2rem;
+  margin: 0.25rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.admin-nav__item .q-icon {
+  color: var(--moon-yellow);
+}
+
+.admin-nav__item--active {
+  border-color: rgba(254, 215, 20, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(254, 215, 20, 0.08);
+}
+
+.surface {
+  background: var(--moon-panel);
+  border: 1px solid rgba(254, 215, 20, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.summary-card,
+.admin-card {
+  padding: 1.2rem;
+}
+
+// Live pots overview: clickable cards, active pot highlighted.
+.pot-overview-card {
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pot-overview-card:hover {
+  border-color: rgba(254, 215, 20, 0.55);
+}
+.pot-overview-card--active {
+  border-color: var(--moon-yellow);
+  box-shadow: 0 0 0 1px var(--moon-yellow);
+}
+
+.access-card {
+  padding: 1.5rem;
+  width: min(100%, 42rem);
+  margin: 3rem auto 0;
+}
+
+.access-copy {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.access-title {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.access-body {
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.5;
+}
+
+.access-principal {
+  color: var(--moon-yellow);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.access-btn {
+  margin-top: 1.25rem;
+}
+
+.admin-card {
+  min-height: 100%;
+}
+
+.history-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.history-copy {
+  max-width: 42rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.55;
+}
+
+.history-hero > div:first-child {
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+
+.history-hero .jackpot-btn {
+  flex: 0 0 auto;
+}
+
+.metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric-value {
+  margin-top: 0.4rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 900;
+}
+
+.session-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(254, 215, 20, 0.16);
+}
+
+.session-label {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.session-value {
+  color: #fff;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.auth-hint {
+  background: rgba(254, 215, 20, 0.14);
+  color: #ffe8a2;
+  border: 1px solid rgba(254, 215, 20, 0.24);
+}
+
+.pot-controls-grid .q-field {
+  margin-bottom: 0;
+}
+
+.pot-controls-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.round-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.round-status-pill--live {
+  color: #79f28a;
+  border-color: rgba(121, 242, 138, 0.52);
+  box-shadow: inset 0 0 0 1px rgba(121, 242, 138, 0.08);
+}
+
+.round-status-pill--warning {
+  color: #f7b84b;
+  border-color: rgba(247, 184, 75, 0.52);
+  box-shadow: inset 0 0 0 1px rgba(247, 184, 75, 0.08);
+}
+
+.round-status-pill--danger {
+  color: #ff647c;
+  border-color: rgba(255, 100, 124, 0.52);
+  box-shadow: inset 0 0 0 1px rgba(255, 100, 124, 0.08);
+}
+
+.pot-status-btn {
+  min-height: 2.9rem;
+  border-radius: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.audit-card__footer {
+  display: grid;
+  gap: 0;
+  margin-top: 0.95rem;
+  color: #fed712;
+}
+
+.audit-card__copy {
+  min-width: 0;
+  font-size: 8pt;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+}
+
+.audit-card__actions {
+  display: flex;
+  justify-content: center;
+}
+
+.audit-card__button {
+  min-height: 2.6rem;
+}
+
+.diagnostics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.diagnostics-copy {
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+  max-width: 42rem;
+}
+
+.diagnostics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+}
+
+.diagnostic-tile {
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(254, 215, 20, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.diagnostic-label {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.diagnostic-value {
+  margin-top: 0.45rem;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.diagnostics-empty {
+  width: 100%;
+  padding: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+}
+
+.admin-table {
+  background: transparent;
+  color: #fff;
+}
+
+.history-table {
+  width: 100%;
+}
+
+.admin-table .q-table__top,
+.admin-table thead tr {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.admin-table thead th {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-table tbody td {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.history-table .q-table__middle,
+.admin-table .q-table__middle {
+  overflow-x: auto;
+}
+
+.history-table .q-table__middle {
+  scrollbar-width: thin;
+}
+
+.admin-table .q-table__bottom {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.admin-table .q-btn {
+  font-weight: 800;
+}
+
+.history-row td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.history-row td,
+.admin-table thead th,
+.admin-table tbody td {
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
+}
+
+.history-row--summary td {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 800;
+}
+
+.history-row--summary-positive td {
+  background:
+    linear-gradient(90deg, rgba(69, 212, 131, 0.16), rgba(255, 255, 255, 0.04)),
+    rgba(255, 255, 255, 0.05);
+  font-weight: 900;
+}
+
+.history-row--summary-warning td {
+  background:
+    linear-gradient(90deg, rgba(254, 215, 20, 0.16), rgba(255, 255, 255, 0.04)),
+    rgba(255, 255, 255, 0.05);
+  font-weight: 900;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--moon-yellow);
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.jackpot-btn,
+.role-chip,
+.live-banner {
+  color: var(--moon-brown) !important;
+  background: linear-gradient(#fed714, #f58932) !important;
+  font-weight: 900;
+}
+
+.jackpot-btn {
+  min-height: 2.9rem;
+  border-radius: 8px;
+  text-transform: uppercase;
+}
+
+.admin-login-btn {
+  padding-left: 25px !important;
+  padding-right: 25px !important;
+  width: auto !important;
+  max-width: fit-content;
+}
+
+.admin-action-btn {
+  height: 56px !important;
+  min-height: 56px !important;
+  margin-top: 0 !important;
+}
+
+.hourly-chip,
+.role-chip,
+.status-chip {
+  min-height: 2.9rem;
+}
+
+.role-chip {
+  margin-left: 0.25rem;
+}
+
+.status-chip {
+  border-color: rgba(254, 215, 20, 0.38) !important;
+}
+
+.draw-btn {
+  min-height: 2.9rem;
+  border-radius: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: rgba(1, 1, 1, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.admin-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 6, 4, 0.2);
+  pointer-events: none;
+}
+
+.q-field--outlined .q-field__control::before {
+  border-color: rgba(254, 215, 20, 0.35);
+}
+
+.audit-table .q-table__middle {
+  overflow-x: auto;
+}
+
+@media (max-width: 599px) {
+  .admin-content {
+    width: min(94vw, 1400px);
+    padding: 1rem 0 3rem;
+  }
+
+  .admin-login-page {
+    min-height: calc(100vh - 70px);
+  }
+
+  .admin-login-shell {
+    padding: 1.2rem;
+  }
+
+  .admin-brand {
+    gap: 0.5rem;
+  }
+
+  .admin-brand img {
+    width: 86px;
+  }
+
+  .admin-brand span {
+    display: none;
+  }
+
+  .history-hero {
+    flex-direction: column;
+  }
+
+  .audit-card__header {
+    justify-items: stretch;
+  }
+
+  .audit-card__actions {
+    justify-content: center;
+  }
+
+  .pot-controls-status {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Focus & active states for input fields: warm yellow-orange theme
+.q-field--focused .q-field__label,
+.q-field--highlighted .q-field__label {
+  color: #f59e0b !important;
+}
+
+.q-field--outlined.q-field--focused .q-field__control::after,
+.q-field--outlined.q-field--highlighted .q-field__control::after {
+  border-color: #f59e0b !important;
+  border-width: 2px !important;
+}
+
+.q-field--focused .q-field__native,
+.q-field--focused .q-field__input {
+  caret-color: #f59e0b !important;
+}
+
+// Duration preset badges: elegant horizontal padding and rounded corners
+.duration-preset-badge {
+  padding: 0.35rem 0.95rem !important;
+  border-radius: 0.55rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  border-width: 1.5px !important;
+  transition: all 0.2s ease !important;
+
+  .q-btn__content {
+    padding: 0 0.2rem !important;
+  }
+
+  &:hover {
+    background: rgba(245, 158, 11, 0.18) !important;
+    border-color: #f59e0b !important;
+    transform: translateY(-1px);
+    box-shadow: 0 0.2rem 0.6rem rgba(245, 158, 11, 0.25);
+  }
+}
+
